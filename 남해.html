@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>남해 풀빌라 가족 여행 계획</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <style>
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+        }
+        /* Custom scrollbar for a polished look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased leading-relaxed selection:bg-blue-200 selection:text-blue-900">
+
+    <div class="max-w-4xl mx-auto px-5 py-12 md:py-16">
+        
+        <!-- Hero Header -->
+        <header class="mb-14 text-center md:text-left bg-white rounded-3xl p-8 shadow-sm border border-slate-100 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500"></div>
+            <div class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1.5 rounded-full mb-4 tracking-wide">
+                2박 3일 여름휴가
+            </div>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">다둥이 가족의 남해 풀빌라 호캉스 🏖️</h1>
+            <p class="text-slate-500 md:text-lg">막내를 위해 바다가 가깝고 청결한 '캐슬529'에서 보내는 여유롭고 완벽한 2박 3일 일정입니다. 무더위를 피하며 힐링하는 것에 초점을 맞췄습니다.</p>
+    </header>
+
+    <!-- Map Section -->
+    <section class="mb-16">
+        <div class="flex items-center mb-6">
+            <div class="bg-slate-800 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-md mr-4">🗺️</div>
+            <h2 class="text-2xl font-bold text-slate-900">여행 코스 한눈에 보기</h2>
+        </div>
+        <div class="bg-white p-2 rounded-3xl shadow-sm border border-slate-100 relative z-0">
+            <div id="map" class="w-full h-80 md:h-96 rounded-2xl z-0"></div>
+            <div class="absolute bottom-4 right-4 z-[400] bg-white/90 backdrop-blur-sm px-3 py-2 rounded-lg shadow-md text-xs font-medium text-slate-700 pointer-events-none">
+                남해 주요 동선
+            </div>
+        </div>
+    </section>
+
+    <!-- Day 1 Section -->
+    <section class="mb-16">
+            <div class="flex items-center mb-8">
+                <div class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-md mr-4">1</div>
+                <h2 class="text-2xl font-bold text-slate-900">1일차 : 이국적인 남해의 첫인상과 야경</h2>
+            </div>
+
+            <!-- Timeline Container -->
+            <div class="relative border-l-2 border-slate-200 ml-5 md:ml-6 space-y-10 pb-4">
+                
+                <!-- Timeline Item 1 -->
+                <div class="relative pl-8 md:pl-10">
+                    <div class="absolute -left-[11px] top-1 bg-white border-4 border-blue-500 w-5 h-5 rounded-full"></div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center"><span class="text-2xl mr-2">🌭</span> 독일마을 구경 및 점심 (튀빙엔)</h3>
+                            <span class="text-sm font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded-md">낮</span>
+                        </div>
+                        <p class="text-slate-600 mb-3">독일마을의 이국적인 풍경을 감상하며 점심을 해결합니다. 남해의 명물인 정통 수제 소시지를 맛봅니다.</p>
+                        <div class="bg-slate-50 p-4 rounded-xl text-sm text-slate-700">
+                            <strong>📍 튀빙엔:</strong> 테라스에서 바다를 보며 뉘른베르크 브랏부어스트(소시지)와 시원한 맥주(어른용)를 즐기기 좋은 독일마을 뷰 맛집입니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative pl-8 md:pl-10">
+                    <div class="absolute -left-[11px] top-1 bg-white border-4 border-blue-400 w-5 h-5 rounded-full"></div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center"><span class="text-2xl mr-2">🗽</span> 미국마을 구경</h3>
+                            <span class="text-sm font-semibold text-blue-500 bg-blue-50 px-2 py-1 rounded-md">오후</span>
+                        </div>
+                        <p class="text-slate-600">예약한 풀빌라 초입에 위치해 있어 동선 낭비 없이 완벽합니다. 무더위를 고려해 차 안에서 자유의 여신상 모형과 이국적인 주택들을 가볍게 둘러봅니다.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative pl-8 md:pl-10">
+                    <div class="absolute -left-[11px] top-1 bg-white border-4 border-indigo-400 w-5 h-5 rounded-full"></div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center"><span class="text-2xl mr-2">🏡</span> 캐슬529 풀빌라 체크인</h3>
+                            <span class="text-sm font-semibold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md">오후 3시</span>
+                        </div>
+                        <p class="text-slate-600">바다가 바로 앞인 숙소에 짐을 풀고, 프라이빗 수영장에서 아이들과 가벼운 첫 물놀이를 시작합니다.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="relative pl-8 md:pl-10">
+                    <div class="absolute -left-[11px] top-1 bg-white border-4 border-indigo-600 w-5 h-5 rounded-full"></div>
+                    <div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-indigo-900 flex items-center"><span class="text-2xl mr-2">🍖</span> 풀빌라 바비큐 저녁 식사</h3>
+                            <span class="text-sm font-semibold text-white bg-indigo-500 px-2 py-1 rounded-md">저녁</span>
+                        </div>
+                        <p class="text-indigo-800">물놀이를 마친 후, 캐슬529 풀빌라에서 제공하는 바비큐 식재료 세팅 서비스를 이용하여 다둥이 가족의 짐과 수고를 덜고 편안하게 저녁 만찬을 즐깁니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Day 2 Section -->
+        <section class="mb-16">
+            <div class="flex items-center mb-8">
+                <div class="bg-teal-500 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-md mr-4">2</div>
+                <h2 class="text-2xl font-bold text-slate-900">2일차 : 온전한 휴식과 풀빌라 호캉스</h2>
+            </div>
+
+            <div class="relative border-l-2 border-slate-200 ml-5 md:ml-6 space-y-10 pb-4">
+                
+                <!-- Timeline Item 1 -->
+                <div class="relative pl-8 md:pl-10">
+                    <div class="absolute -left-[11px] top-1 bg-white border-4 border-teal-400 w-5 h-5 rounded-full"></div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center"><span class="text-2xl mr-2">🏖️</span> 상주은모래비치 오전 해수욕</h3>
+                            <span class="text-sm font-semibold text-teal-600 bg-teal-50 px-2 py-1 rounded-md">아침 일찍</span>
+                        </div>
+                        <p class="text-slate-600">숙소에서 약 20분 거리인 남해 최고 명소로 이동합니다. 한낮의 폭염을 피해 아침 일찍 방문하여 모래놀이와 얕은 바다 해수욕을 즐깁니다. 점심 전에 마무리하고 돌아와 쾌적함을 유지합니다.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative pl-8 md:pl-10">
+                    <div class="absolute -left-[11px] top-1 bg-white border-4 border-emerald-500 w-5 h-5 rounded-full"></div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center"><span class="text-2xl mr-2">🍗</span> 숙소에서 편안한 점심</h3>
+                            <span class="text-sm font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md">점심</span>
+                        </div>
+                        <p class="text-slate-600 mb-3">바다에서 에너지를 쓴 아이들을 씻기고 쾌적한 숙소에서 점심을 먹습니다.</p>
+                        <div class="bg-emerald-50 p-3 rounded-lg text-sm text-emerald-800 font-medium">
+                            💡 체크포인트: 풀빌라 측에 낮 시간(점심) 식사 제공 여부 미리 문의해 보기! (미제공 시 배달이나 간편 조리식 활용)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative pl-8 md:pl-10">
+                    <div class="absolute -left-[11px] top-1 bg-white border-4 border-blue-500 w-5 h-5 rounded-full"></div>
+                    <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-blue-900 flex items-center"><span class="text-2xl mr-2">📺</span> 오후 호캉스 모드 돌입</h3>
+                            <span class="text-sm font-semibold text-white bg-blue-500 px-2 py-1 rounded-md">오후</span>
+                        </div>
+                        <p class="text-blue-800 mb-3">가장 무더운 오후 시간, 나가지 않고 풀빌라 시설을 100% 활용합니다.</p>
+                        <ul class="list-disc list-inside text-blue-700 text-sm space-y-2 ml-1">
+                            <li>거실에서 가족 다 함께 모여 넷플릭스 영화나 TV 시청</li>
+                            <li>아이들은 실내 프라이빗 풀장에서 2차 물놀이! 튜브 타고 안전하게 놉니다.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="relative pl-8 md:pl-10">
+                    <div class="absolute -left-[11px] top-1 bg-white border-4 border-orange-400 w-5 h-5 rounded-full"></div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center"><span class="text-2xl mr-2">🍲</span> 풀빌라 닭백숙 저녁 식사</h3>
+                            <span class="text-sm font-semibold text-orange-600 bg-orange-50 px-2 py-1 rounded-md">저녁</span>
+                        </div>
+                        <p class="text-slate-600">풀빌라에서 제공되는 든든한 닭백숙으로 물놀이로 지친 아이들의 체력을 보충하고, 온 가족이 편안하게 저녁 식사를 즐깁니다.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 5 -->
+                <div class="relative pl-8 md:pl-10">
+                    <div class="absolute -left-[11px] top-1 bg-white border-4 border-indigo-600 w-5 h-5 rounded-full"></div>
+                    <div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-indigo-900 flex items-center"><span class="text-2xl mr-2">🌉</span> 야경 드라이브 & 회 포장 (야식)</h3>
+                            <span class="text-sm font-semibold text-white bg-indigo-500 px-2 py-1 rounded-md">밤</span>
+                        </div>
+                        <p class="text-indigo-800 mb-3">저녁 식사 후 소화도 시킬 겸 가족들과 차를 타고 남해 최고의 야경 코스로 나갑니다.</p>
+                        <ul class="list-disc list-inside text-indigo-700 text-sm space-y-2 ml-1">
+                            <li><strong>드라이브:</strong> '한국의 아름다운 길 100선'에 꼽힌 <strong>창선·삼천포대교</strong>를 달리며 밤바다의 낭만을 즐깁니다.</li>
+                            <li><strong>회 포장:</strong> 다리를 건너 사천 쪽 <strong>용궁수산시장</strong>에 들러 싱싱한 활어회를 포장합니다.</li>
+                            <li><strong>야식 타임:</strong> 풀빌라로 복귀하여 포장해 온 회를 야식으로 즐기며 2일차 밤을 마무리합니다.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Local Restaurant Reference Section -->
+        <section class="mt-20 pt-10 border-t border-slate-200">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl font-extrabold text-slate-900 mb-2">오가며 들르기 좋은 로컬 맛집 정보 🍽️</h2>
+                <p class="text-slate-500">계획 변경 시 유용하게 쓸 수 있는 남해 검증된 식당 리스트입니다.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Restaurant 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col h-full hover:shadow-lg transition-shadow">
+                    <div class="text-3xl mb-3">🍺</div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-1">튀빙엔</h3>
+                    <p class="text-xs text-slate-400 mb-3">독일마을 중심 / 정통 소시지</p>
+                    <p class="text-sm text-slate-600 flex-grow mb-4">테라스에서 독일마을 전경과 남해 바다를 보며 뉘른베르크 브랏부어스트와 수제 맥주를 즐길 수 있는 뷰 맛집.</p>
+                    <div class="mt-auto bg-slate-50 rounded-lg p-3 text-xs text-slate-600 space-y-1">
+                        <p><strong>위치:</strong> 삼동면 독일로 58-10</p>
+                        <p><strong>메뉴:</strong> 소시지(1.6만), 맥주</p>
+                    </div>
+                </div>
+
+                <!-- Restaurant 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col h-full hover:shadow-lg transition-shadow">
+                    <div class="text-3xl mb-3">🥬</div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-1">재두식당</h3>
+                    <p class="text-xs text-slate-400 mb-3">상주면 인근 / 30년 전통 현지인 맛집</p>
+                    <p class="text-sm text-slate-600 flex-grow mb-4">직접 손질한 짭조름한 멸치조림 쌈밥과 집밥 같은 정갈한 반찬이 일품. 도토리묵과 갈릭 파전도 추천.</p>
+                    <div class="mt-auto bg-slate-50 rounded-lg p-3 text-xs text-slate-600 space-y-1">
+                        <p><strong>위치:</strong> 상주면 남해대로 918-6</p>
+                        <p><strong>메뉴:</strong> 멸치쌈밥(2.3만), 파전</p>
+                    </div>
+                </div>
+
+                <!-- Restaurant 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col h-full hover:shadow-lg transition-shadow">
+                    <div class="text-3xl mb-3">🦪</div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-1">녹진정</h3>
+                    <p class="text-xs text-slate-400 mb-3">삼동면 지족해협 / 녹진한 해산물</p>
+                    <p class="text-sm text-slate-600 flex-grow mb-4">남해 특산물 전복을 활용한 요리 전문점. 바다 정취가 살아있는 전복죽과 전복칼국수를 맛볼 수 있습니다.</p>
+                    <div class="mt-auto bg-slate-50 rounded-lg p-3 text-xs text-slate-600 space-y-1">
+                        <p><strong>위치:</strong> 삼동면 죽방로 25</p>
+                        <p><strong>메뉴:</strong> 전복칼국수(1만), 전복죽(1.5만)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 남해 중심부 좌표로 지도 초기화
+            const map = L.map('map').setView([34.82, 127.98], 10);
+
+            // OpenStreetMap 타일 불러오기
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18,
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            // 일정에 포함된 장소 데이터
+            const locations = [
+                { name: "🏡 캐슬529 풀빌라", lat: 34.7208, lng: 127.8864, desc: "2박 3일 힐링 숙소" },
+                { name: "🌭 독일마을 (튀빙엔)", lat: 34.7963, lng: 128.0469, desc: "1일차 점심 식사" },
+                { name: "🗽 미국마을", lat: 34.7570, lng: 127.9409, desc: "숙소 가는 길 구경" },
+                { name: "🏖️ 상주은모래비치", lat: 34.7144, lng: 127.9863, desc: "2일차 오전 해수욕" },
+                { name: "🌉 창선·삼천포대교", lat: 34.9315, lng: 128.0468, desc: "2일차 밤 야경 드라이브" },
+                { name: "🐟 용궁수산시장", lat: 34.9288, lng: 128.0673, desc: "야식용 활어회 포장" },
+                { name: "🥬 재두식당", lat: 34.7397, lng: 127.9856, desc: "로컬 맛집 (멸치쌈밥)" },
+                { name: "🦪 녹진정", lat: 34.8055, lng: 128.0068, desc: "로컬 맛집 (전복요리)" }
+            ];
+
+            // 마커 및 팝업 추가
+            const bounds = [];
+            locations.forEach(loc => {
+                const marker = L.marker([loc.lat, loc.lng]).addTo(map);
+                marker.bindPopup(`
+                    <div class="text-center p-1 font-sans">
+                        <strong class="text-sm text-slate-800 block mb-1">${loc.name}</strong>
+                        <span class="text-xs text-slate-500">${loc.desc}</span>
+                    </div>
+                `);
+                bounds.push([loc.lat, loc.lng]);
+            });
+
+            // 모든 마커가 보이도록 지도 영역 자동 맞춤
+            map.fitBounds(bounds, { padding: [40, 40] });
+        });
+    </script>
+</div>
+</body>
+</html>
