@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>남해 풀빌라 가족 여행 계획 · 업그레이드 일정</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <style>
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased leading-relaxed selection:bg-blue-200 selection:text-blue-900">
+    <main class="max-w-4xl mx-auto px-5 py-12 md:py-16">
+        <header class="mb-14 text-center md:text-left bg-white rounded-3xl p-8 shadow-sm border border-slate-100 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500"></div>
+            <div class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1.5 rounded-full mb-4 tracking-wide">2박 3일 여름휴가 · 업그레이드 일정</div>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">다둥이 가족의 남해 풀빌라 호캉스 🏖️</h1>
+            <p class="text-slate-500 md:text-lg">캐슬529에서 쉬면서, 2일차에는 이른 해변·바다 전망 점심·시장 회 포장을 즐기고 마지막 날에는 떡 선물까지 챙기는 여유로운 2박 3일 일정입니다.</p>
+            <p class="mt-5 text-sm text-amber-800 bg-amber-50 border border-amber-100 rounded-xl px-4 py-3">⚠️ 식당·시장·해수욕장 운영 정보와 재고는 변동될 수 있습니다. <strong>방문 전 전화 또는 공식 페이지로 꼭 확인</strong>하세요.</p>
+        </header>
+
+        <section class="mb-16">
+            <div class="flex items-center mb-6"><div class="bg-slate-800 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-md mr-4">🗺️</div><h2 class="text-2xl font-bold text-slate-900">여행 코스 한눈에 보기</h2></div>
+            <div class="bg-white p-2 rounded-3xl shadow-sm border border-slate-100 relative z-0">
+                <div id="map" class="w-full h-80 md:h-96 rounded-2xl z-0"></div>
+                <div class="absolute bottom-4 right-4 z-[400] bg-white/90 backdrop-blur-sm px-3 py-2 rounded-lg shadow-md text-xs font-medium text-slate-700 pointer-events-none">남해 주요 동선</div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="flex items-center mb-8"><div class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-md mr-4">1</div><h2 class="text-2xl font-bold text-slate-900">1일차 : 이국적인 남해의 첫인상과 야경</h2></div>
+            <div class="relative border-l-2 border-slate-200 ml-5 md:ml-6 space-y-10 pb-4">
+                <article class="relative pl-8 md:pl-10"><div class="absolute -left-[11px] top-1 bg-white border-4 border-blue-500 w-5 h-5 rounded-full"></div><div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-slate-800">🌭 독일마을 구경 및 점심 (튀빙엔)</h3><span class="text-sm font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded-md">낮</span></div><p class="text-slate-600 mb-3">독일마을의 이국적인 풍경을 감상하며 점심을 해결합니다. 남해의 명물인 정통 수제 소시지를 맛봅니다.</p><div class="bg-slate-50 p-4 rounded-xl text-sm text-slate-700"><strong>📍 튀빙엔:</strong> 테라스에서 바다를 보며 뉘른베르크 브랏부어스트(소시지)와 시원한 맥주(어른용)를 즐기기 좋습니다.</div></div></article>
+                <article class="relative pl-8 md:pl-10"><div class="absolute -left-[11px] top-1 bg-white border-4 border-blue-400 w-5 h-5 rounded-full"></div><div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-slate-800">🗽 미국마을 구경</h3><span class="text-sm font-semibold text-blue-500 bg-blue-50 px-2 py-1 rounded-md">오후</span></div><p class="text-slate-600">예약한 풀빌라 초입에 있어 동선 낭비가 적습니다. 무더위를 고려해 차 안에서 자유의 여신상 모형과 이국적인 주택들을 가볍게 둘러봅니다.</p></div></article>
+                <article class="relative pl-8 md:pl-10"><div class="absolute -left-[11px] top-1 bg-white border-4 border-indigo-400 w-5 h-5 rounded-full"></div><div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-slate-800">🏡 캐슬529 풀빌라 체크인</h3><span class="text-sm font-semibold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md">오후 3시</span></div><p class="text-slate-600">바다가 바로 앞인 숙소에 짐을 풀고, 프라이빗 수영장에서 아이들과 가벼운 첫 물놀이를 시작합니다.</p></div></article>
+                <article class="relative pl-8 md:pl-10"><div class="absolute -left-[11px] top-1 bg-white border-4 border-indigo-600 w-5 h-5 rounded-full"></div><div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100 shadow-sm"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-indigo-900">🍖 풀빌라 바비큐 저녁 식사</h3><span class="text-sm font-semibold text-white bg-indigo-500 px-2 py-1 rounded-md">저녁</span></div><p class="text-indigo-800">물놀이를 마친 후, 캐슬529 풀빌라에서 제공하는 바비큐 식재료 세팅 서비스를 이용해 편안하게 저녁 만찬을 즐깁니다.</p></div></article>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="flex items-center mb-3"><div class="bg-teal-500 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-md mr-4">2</div><h2 class="text-2xl font-bold text-slate-900">2일차 : 이른 바다, 느긋한 수영, 시장의 저녁</h2></div>
+            <p class="ml-14 mb-8 text-sm text-slate-500">예시 시간은 교통·날씨·대기 상황에 따라 조정하세요.</p>
+            <div class="relative border-l-2 border-slate-200 ml-5 md:ml-6 space-y-10 pb-4">
+                <article class="relative pl-8 md:pl-10"><div class="absolute -left-[11px] top-1 bg-white border-4 border-teal-400 w-5 h-5 rounded-full"></div><div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-slate-800">🏖️ 상주은모래비치 오전 산책·물놀이</h3><span class="text-sm font-semibold text-teal-600 bg-teal-50 px-2 py-1 rounded-md">08:00~10:15</span></div><p class="text-slate-600 mb-3">한낮 전 2km 백사장과 송림에서 모래놀이를 즐깁니다. 주소는 <strong>상주면 상주로 17</strong>이며, 공공 해변이라 자유롭게 둘러볼 수 있습니다.</p><div class="bg-teal-50 p-4 rounded-xl text-sm text-teal-900"><strong>안전 메모:</strong> 해수욕은 개장·안전요원 배치 기간에만 하고, 파도·기상 경보 때는 물에 들어가지 않습니다. 주차장과 샤워장 이용·요금은 계절에 따라 달라질 수 있어 현장 확인이 안전합니다. <a class="underline font-semibold" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=451bdc89-514b-4d23-b6cc-a0c8c6b3164f" target="_blank" rel="noopener noreferrer">한국관광공사 안내</a></div></div></article>
+                <article class="relative pl-8 md:pl-10"><div class="absolute -left-[11px] top-1 bg-white border-4 border-emerald-500 w-5 h-5 rounded-full"></div><div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-slate-800">🐟 남해몽돌집1995 점심</h3><span class="text-sm font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md">11:00~12:30</span></div><p class="text-slate-600 mb-3"><strong>삼동면 동부대로942번길 23 · 055-867-1907</strong>. 대표 바래샛밥 한상 2인은 최근 표시가 59,000원이며 가격은 변동될 수 있습니다. 우럭 조림·구이는 아이에게 가시를 발라 주고, 유아 의자·어린이 메뉴 여부는 도착 전 확인하세요.</p><div class="bg-emerald-50 p-4 rounded-xl text-sm text-emerald-900"><strong>대기·영업 확인:</strong> 테이블링 대기가 가능하며, 최근 표시 기준 월·화·금 10:30~21:00 / 수 10:30~16:00 / 목 휴무 / 토·일 10:00~21:00, 브레이크 16:00~17:00입니다. <a class="underline font-semibold" href="https://www.tabling.co.kr/restaurant/9168" target="_blank" rel="noopener noreferrer">테이블링 최신 정보</a></div></div></article>
+                <article class="relative pl-8 md:pl-10"><div class="absolute -left-[11px] top-1 bg-white border-4 border-blue-500 w-5 h-5 rounded-full"></div><div class="bg-blue-50 p-6 rounded-2xl border border-blue-100 shadow-sm"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-blue-900">🏡 숙소 복귀 · 휴식 &amp; 실내 수영</h3><span class="text-sm font-semibold text-white bg-blue-500 px-2 py-1 rounded-md">13:15~16:30</span></div><p class="text-blue-800 mb-3">가장 더운 시간은 캐슬529에서 쉬며 보냅니다. 낮잠·간식 후 실내 프라이빗 풀에서 2차 물놀이를 하고, 시장 갈 옷과 보냉가방을 챙깁니다.</p><ul class="list-disc list-inside text-blue-700 text-sm space-y-1"><li>아이들은 반드시 보호자와 함께 수영하기</li><li>회 포장용 보냉가방·아이스팩, 물티슈 챙기기</li></ul></div></article>
+                <article class="relative pl-8 md:pl-10"><div class="absolute -left-[11px] top-1 bg-white border-4 border-orange-400 w-5 h-5 rounded-full"></div><div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-slate-800">🧺 남해전통시장 구경 &amp; 회 포장</h3><span class="text-sm font-semibold text-orange-600 bg-orange-50 px-2 py-1 rounded-md">17:20~18:40</span></div><p class="text-slate-600 mb-3"><strong>남해전통시장: 남해읍 화전로 110</strong>. 상설시장에 매월 2·7·12·17·22·27일 오일장이 더해집니다. 공식 안내상 1일·16일 휴무이므로 날짜를 먼저 확인하세요. 멸치·건어물·간식도 함께 구경합니다.</p><div class="bg-orange-50 p-4 rounded-xl text-sm text-orange-900"><strong>주차:</strong> 공식 안내에 소형 약 77대, 30분 500원 및 구매 점포 무료주차권이 표시되어 있으나 현재 운영·적용은 현장 확인이 필요합니다. <a class="underline font-semibold" href="https://www.namhae.go.kr/tour/00345.web" target="_blank" rel="noopener noreferrer">남해군 시장 안내</a></div></div></article>
+                <article class="relative pl-8 md:pl-10"><div class="absolute -left-[11px] top-1 bg-white border-4 border-indigo-600 w-5 h-5 rounded-full"></div><div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100 shadow-sm"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-indigo-900">🍣 남해시장 회센터 포장 · 숙소 저녁</h3><span class="text-sm font-semibold text-white bg-indigo-500 px-2 py-1 rounded-md">18:40~</span></div><p class="text-indigo-800 mb-3"><strong>남해읍 화전로96번가길 11-1 · 055-863-4969</strong>에서 회를 포장해 숙소로 돌아옵니다. 최근 등록 정보는 화~일 11:30~21:00, 월 휴무지만 당일 재고·영업시간은 꼭 전화로 확인하세요.</p><div class="bg-white/70 p-4 rounded-xl text-sm text-indigo-900"><strong>포장 팁:</strong> 보냉·아이스팩 포장을 요청하고, 숙소 도착 후 가능한 한 빨리 냉장 보관·섭취합니다. 더운 날에는 장시간 차 안 보관을 피하세요.</div></div></article>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="flex items-center mb-3"><div class="bg-violet-500 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-md mr-4">3</div><h2 class="text-2xl font-bold text-slate-900">3일차 : 마지막 물놀이와 달콤한 귀가길</h2></div>
+            <div class="relative border-l-2 border-slate-200 ml-5 md:ml-6 space-y-10 pb-4">
+                <article class="relative pl-8 md:pl-10"><div class="absolute -left-[11px] top-1 bg-white border-4 border-violet-400 w-5 h-5 rounded-full"></div><div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-slate-800">🏊 마지막 오전 수영</h3><span class="text-sm font-semibold text-violet-600 bg-violet-50 px-2 py-1 rounded-md">08:00~09:00</span></div><p class="text-slate-600">체크아웃 전에 아이들과 짧고 안전하게 마지막 물놀이를 합니다. 수영장 이용 가능 시간과 정리 시간을 숙소에 확인해 두세요.</p></div></article>
+                <article class="relative pl-8 md:pl-10"><div class="absolute -left-[11px] top-1 bg-white border-4 border-slate-400 w-5 h-5 rounded-full"></div><div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-slate-800">🧳 샤워 · 짐 정리 · 체크아웃</h3><span class="text-sm font-semibold text-slate-600 bg-slate-100 px-2 py-1 rounded-md">09:00~11:00</span></div><p class="text-slate-600">젖은 수영복은 방수봉투에 분리하고, 냉장 보관 식품과 아이들 물건을 한 번 더 확인한 뒤 퇴실합니다.</p></div></article>
+                <article class="relative pl-8 md:pl-10"><div class="absolute -left-[11px] top-1 bg-white border-4 border-rose-400 w-5 h-5 rounded-full"></div><div class="bg-rose-50 p-6 rounded-2xl border border-rose-100 shadow-sm"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-rose-900">🍡 이동복떡집 들러 선물 포장</h3><span class="text-sm font-semibold text-white bg-rose-500 px-2 py-1 rounded-md">11:20~11:45</span></div><p class="text-rose-800 mb-3"><strong>이동면 무림로68번길 5-1 · 010-9423-4477</strong>. 쑥몽실이와 유자·호박 인절미가 인기 품목으로 알려져 있습니다. 최근 안내는 09:00~17:00이지만 변동 가능하며 인기 떡은 조기 품절될 수 있어 전화 확인이 좋습니다.</p><div class="bg-white/70 p-4 rounded-xl text-sm text-rose-900"><strong>장거리 귀가 팁:</strong> 구매 시 보관 방법을 확인하고, 더운 차 안에는 오래 두지 말고 보냉가방·아이스팩을 활용하세요.</div></div></article>
+                <article class="relative pl-8 md:pl-10"><div class="absolute -left-[11px] top-1 bg-white border-4 border-slate-700 w-5 h-5 rounded-full"></div><div class="bg-slate-800 p-6 rounded-2xl shadow-sm"><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-white">🚗 집으로 출발</h3><span class="text-sm font-semibold text-slate-800 bg-white px-2 py-1 rounded-md">점심 전후</span></div><p class="text-slate-200">휴게소와 귀가 시간을 고려해 출발합니다. 떡과 남은 식품은 차 안에서 온도 관리해 안전하게 가져갑니다.</p></div></article>
+            </div>
+        </section>
+
+        <section class="mt-20 pt-10 border-t border-slate-200">
+            <div class="text-center mb-10"><h2 class="text-2xl font-extrabold text-slate-900 mb-2">예약·방문 전 빠른 체크 📞</h2><p class="text-slate-500">변동 가능성이 큰 운영 정보만 짧게 다시 확인하세요.</p></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100"><div class="text-3xl mb-3">🐟</div><h3 class="text-lg font-bold text-slate-800 mb-2">남해몽돌집1995</h3><p class="text-sm text-slate-600">주말에는 테이블링 대기와 가족 좌석을 미리 확인하세요. 생선 가시·알레르기도 주문 전 점검.</p><a class="inline-block mt-4 text-sm font-semibold text-emerald-700 underline" href="https://www.tabling.co.kr/restaurant/9168" target="_blank" rel="noopener noreferrer">테이블링 보기</a></article>
+                <article class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100"><div class="text-3xl mb-3">🧺</div><h3 class="text-lg font-bold text-slate-800 mb-2">남해전통시장</h3><p class="text-sm text-slate-600">1일·16일 휴무 및 2·7일 장날 여부, 시장 주차 운영을 확인하세요.</p><a class="inline-block mt-4 text-sm font-semibold text-orange-700 underline" href="https://www.namhae.go.kr/tour/00345.web" target="_blank" rel="noopener noreferrer">남해군 공식 안내</a></article>
+                <article class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100"><div class="text-3xl mb-3">🍡</div><h3 class="text-lg font-bold text-slate-800 mb-2">이동복떡집</h3><p class="text-sm text-slate-600">출발 직전 전화해 쑥몽실이·인절미 재고와 당일 마감 시간을 확인하세요.</p><a class="inline-block mt-4 text-sm font-semibold text-rose-700 underline" href="tel:01094234477">010-9423-4477 전화하기</a></article>
+            </div>
+        </section>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const map = L.map('map').setView([34.80, 127.96], 10);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18,
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            const locations = [
+                { name: '🏡 캐슬529 풀빌라', lat: 34.7761844, lng: 127.9340204, desc: '숙소 · 이동면 성남로 274 주소 검색 좌표' },
+                { name: '🌭 독일마을 (튀빙엔)', lat: 34.7963, lng: 128.0469, desc: '1일차 점심 식사' },
+                { name: '🗽 미국마을', lat: 34.7570, lng: 127.9409, desc: '1일차 가벼운 구경' },
+                { name: '🏖️ 상주은모래비치', lat: 34.722216, lng: 127.987469, desc: '2일차 이른 오전 해변' },
+                { name: '🐟 남해몽돌집1995', lat: 34.7852488, lng: 128.0506672, desc: '2일차 점심 · 주소 검색 좌표' },
+                { name: '🧺 남해전통시장', lat: 34.8405686, lng: 127.8943513, desc: '2일차 늦은 오후 시장 구경 · 주소 검색 좌표' },
+                { name: '🍣 남해시장 회센터', lat: 34.8409043, lng: 127.8947593, desc: '회 포장 후 숙소 저녁 · 주소 검색 좌표' },
+                { name: '🍡 이동복떡집', lat: 34.7995757, lng: 127.9536614, desc: '3일차 귀가 전 떡 포장' }
+            ];
+            const bounds = [];
+            locations.forEach(function (loc) {
+                L.marker([loc.lat, loc.lng]).addTo(map).bindPopup(
+                    '<div class="text-center p-1 font-sans"><strong class="text-sm text-slate-800 block mb-1">' + loc.name + '</strong><span class="text-xs text-slate-500">' + loc.desc + '</span></div>'
+                );
+                bounds.push([loc.lat, loc.lng]);
+            });
+            map.fitBounds(bounds, { padding: [40, 40] });
+        });
+    </script>
+</body>
+</html>
